@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NEXUS — AI Calendar</title>
+<style>
+:root{--bg:#070b18;--panel:rgba(18,27,54,.78);--line:rgba(130,153,255,.16);--blue:#45a5ff;--purple:#9b75ff;--muted:#8998b8;--white:#f4f7ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 12% 0%,#17285a 0,transparent 35%),radial-gradient(ellipse at 90% 20%,#28184e 0,transparent 32%),var(--bg);color:var(--white);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+button,input,select,textarea{font:inherit}button{cursor:pointer;color:inherit}.shell{max-width:1440px;margin:auto;padding:26px}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:26px;gap:16px}.brand{display:flex;align-items:center;gap:12px}.logo{width:45px;height:45px;border-radius:15px;background:linear-gradient(135deg,#268cff,#9b63ff);display:grid;place-items:center;box-shadow:0 0 28px #397dff66;font-size:23px}.brand h1{font-size:20px;letter-spacing:3px;margin:0}.brand small{color:#9caee0;letter-spacing:2px;font-size:10px}.actions{display:flex;gap:10px;flex-wrap:wrap}.btn{border:1px solid var(--line);background:#172342;color:#dce7ff;border-radius:12px;padding:10px 15px;transition:.2s}.btn:hover{transform:translateY(-2px);box-shadow:0 8px 28px #3c73ff33}.primary{border:0;background:linear-gradient(110deg,#268cff,#885cff);box-shadow:0 7px 24px #397dff55;color:white}.layout{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(300px,.85fr);gap:20px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:22px;backdrop-filter:blur(18px);box-shadow:0 18px 55px #0003}.hero{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:20px;min-width:0}.hero>div:first-child{min-width:0}.monthnav{display:flex;align-items:center;gap:8px;flex-shrink:0;max-width:100%}.monthnav #todayBtn{width:auto;min-width:76px;height:36px;padding:0 13px;border:1px solid #5ca6ff;background:linear-gradient(110deg,#1d65b9,#49318d);color:#fff;font-weight:800;letter-spacing:.3px;box-shadow:0 0 16px #398cff55}.monthnav #todayBtn:hover{box-shadow:0 0 24px #398cff99}.eyebrow{color:#8aa9ff;font-size:11px;font-weight:700;letter-spacing:2px}.hero h2{font-size:clamp(25px,4vw,38px);margin:4px 0 0;letter-spacing:-1.3px}.muted{color:var(--muted)}.monthnav{display:flex;align-items:center;gap:10px}.monthnav button{border:1px solid var(--line);background:#172342;border-radius:10px;width:35px;height:35px}.week,.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px;min-width:0}.days>*{min-width:0}.week div{text-align:center;color:#7888aa;font-size:10px;font-weight:700;padding:8px 0}.day{min-height:94px;border:1px solid rgba(130,153,255,.1);background:#101a34a8;border-radius:13px;padding:9px;position:relative;transition:.2s;text-align:left}.day:hover{border-color:#579fff88;background:#1a2b50;transform:translateY(-2px)}.day.out{opacity:.35}.day.today{border:2px solid #55b5ff;background:linear-gradient(145deg,#174b83,#182957);box-shadow:inset 0 0 0 1px #529cff55,0 0 16px #319dff55}.day.today .num{color:#fff;font-weight:900}.today-mark{display:inline-block;margin-left:4px;padding:1px 4px;border-radius:5px;background:#54adff;color:#061329;font-size:8px;font-weight:900;vertical-align:1px}.day.selected{background:linear-gradient(145deg,#1c4b91,#352568);border-color:#9a82ff;box-shadow:0 0 22px #6d5bff44}.num{font-size:12px;color:#dce6ff}.dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:#55b2ff;margin:7px 3px 0 0}.event-label{font-size:10px;display:block;color:#c9d8ff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:5px}.side{display:flex;flex-direction:column;gap:20px}.sectionhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}.sectionhead h3{margin:0;font-size:16px}.statgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}.stat{background:#101a34;border:1px solid var(--line);border-radius:15px;padding:13px}.stat strong{display:block;font-size:25px}.stat span{color:var(--muted);font-size:11px}.task{display:flex;gap:11px;align-items:flex-start;padding:12px 0;border-bottom:1px solid #ffffff0d}.task:last-child{border:0}.task input[type=checkbox]{accent-color:#8b76ff;width:17px;height:17px;margin-top:3px}.taskmain{flex:1;min-width:0}.taskmain b{display:block;font-size:13px}.taskmain small{color:var(--muted);font-size:11px}.done b{text-decoration:line-through;color:#7888aa}.tag{font-size:10px;padding:3px 7px;border-radius:20px;background:#28345a;color:#b7caff}.delete{border:0;background:transparent;color:#8593b3}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:11px}.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}.field label{font-size:11px;color:#a9b8da}.field input,.field select,.field textarea{width:100%;background:#0c1530;border:1px solid var(--line);border-radius:10px;padding:11px;color:white;outline:none}.field input:focus,.field select:focus,.field textarea:focus{border-color:#659dff;box-shadow:0 0 0 3px #468dff20}.field textarea{resize:vertical;min-height:65px}.submit{width:100%;margin-top:13px}.ai{background:linear-gradient(140deg,#172c55aa,#34205aaa);border:1px solid #8271ff44}.aihead{display:flex;align-items:center;gap:9px}.orb{width:34px;height:34px;border-radius:12px;background:linear-gradient(135deg,#3ba7ff,#a46aff);display:grid;place-items:center;box-shadow:0 0 22px #8b66ff66}.insight{background:#0d1832;border:1px solid #7185ff22;padding:12px;border-radius:12px;margin-top:12px;font-size:12px;color:#d5def6}.progress{height:8px;background:#263252;border-radius:20px;overflow:hidden;margin-top:8px}.progress span{display:block;height:100%;background:linear-gradient(90deg,#39aaff,#a16cff);border-radius:20px}.empty{text-align:center;padding:22px;color:var(--muted);font-size:13px}.toast{position:fixed;right:22px;bottom:22px;background:#1b2a50;border:1px solid #608fff66;border-radius:12px;padding:13px 17px;box-shadow:0 10px 35px #0008;display:none;z-index:5}.foot{text-align:center;color:#657494;font-size:10px;letter-spacing:2px;margin:25px}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.side{display:grid;grid-template-columns:1fr 1fr}.side .wide{grid-column:1/-1}}
+@media(max-width:600px){.shell{padding:14px}.top{align-items:flex-start;flex-direction:column}.panel{padding:15px}.day{min-height:68px;padding:6px}.event-label{display:none}.week,.days{gap:4px}.side{display:flex}.hero{align-items:flex-start;gap:12px;flex-direction:column}.monthnav{width:100%;justify-content:flex-start}.monthnav button{flex:0 0 36px}.monthnav #todayBtn{flex:0 0 auto}.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}}
+
+.authgate{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:20px;background:radial-gradient(ellipse at 20% 10%,#1a3470 0,transparent 40%),radial-gradient(ellipse at 90% 90%,#38205f 0,transparent 38%),#060a17;overflow:auto}
+.authcard{width:min(100%,470px);padding:30px;background:rgba(14,23,48,.9);border:1px solid #8299ff38;border-radius:25px;backdrop-filter:blur(22px);box-shadow:0 25px 90px #0009}
+.authbrand{display:flex;align-items:center;gap:12px;margin-bottom:23px}.authbrand h1{margin:0;font-size:20px;letter-spacing:3px}.authbrand small{color:#9caee0;letter-spacing:2px;font-size:10px}.authcard h2{font-size:27px;margin:0 0 4px}.authsub{color:var(--muted);font-size:13px;margin:0 0 20px}.authform{display:grid;gap:12px}.authfield{display:flex;flex-direction:column;gap:5px}.authfield label{font-size:11px;color:#b5c4e5}.authfield input{width:100%;background:#0a1430;border:1px solid var(--line);border-radius:10px;padding:12px;color:white;outline:none}.authfield input:focus{border-color:#659dff;box-shadow:0 0 0 3px #468dff20}.authrow,.authsocial{display:grid;grid-template-columns:1fr 1fr;gap:10px}.authsocial{margin-top:14px}.authsocial button{background:#111d39;border:1px solid var(--line);border-radius:11px;padding:11px;color:#eef3ff}.authswitch{text-align:center;color:var(--muted);font-size:12px;margin-top:16px}.authswitch button{background:none;border:0;color:#82baff;font-weight:700}.authdivider{display:flex;align-items:center;gap:10px;color:#7585a8;font-size:10px;margin:17px 0}.authdivider:before,.authdivider:after{content:"";height:1px;background:#ffffff18;flex:1}.autherror{color:#ff9cae;font-size:12px;min-height:16px}.hidden{display:none!important}
+</style></head>
+<body>
+<div class="authgate" id="authGate"><section class="authcard">
+<div class="authbrand"><div class="logo">✦</div><div><h1>NEXUS</h1><small>AI SMART CALENDAR</small></div></div>
+<div id="signupPanel"><h2>Create your account</h2><p class="authsub">Your time. Your goals. Your space.</p>
+<form class="authform" id="signupForm">
+<div class="authfield"><label for="fullName">Full name</label><input id="fullName" autocomplete="name" placeholder="Your full name" required maxlength="80"></div>
+<div class="authrow"><div class="authfield"><label for="age">Age</label><input id="age" type="number" min="13" max="120" placeholder="Your age" required></div><div class="authfield"><label for="newUsername">Username</label><input id="newUsername" autocomplete="username" placeholder="Choose username" required minlength="3" maxlength="24" pattern="[A-Za-z0-9_.-]+"></div></div>
+<div class="authfield"><label for="email">Email address</label><input id="email" type="email" autocomplete="email" placeholder="you@example.com" required></div>
+<div class="authfield"><label for="newPassword">Password</label><input id="newPassword" type="password" autocomplete="new-password" placeholder="At least 8 characters" minlength="8" required></div>
+<div class="autherror" id="signupError" role="alert"></div><button class="btn primary" type="submit">Create account</button></form>
+<div class="authdivider">OR SIGN UP WITH</div><div class="authsocial"><button type="button" data-social="Google">🌐 Google</button><button type="button" data-social="Apple"> Apple</button></div>
+<div class="authswitch">Already have an account? <button type="button" id="showLogin">Log in</button></div></div>
+<div id="loginPanel" class="hidden"><h2>Welcome back</h2><p class="authsub">Log in to continue to your calendar.</p>
+<form class="authform" id="loginForm"><div class="authfield"><label for="loginUsername">Username</label><input id="loginUsername" autocomplete="username" placeholder="Your username" required></div>
+<div class="authfield"><label for="loginPassword">Password</label><input id="loginPassword" type="password" autocomplete="current-password" placeholder="Your password" required></div>
+<div class="autherror" id="loginError" role="alert"></div><button class="btn primary" type="submit">Log in to NEXUS</button></form>
+<div class="authdivider">OR</div><div class="authsocial"><button type="button" data-social="Google">🌐 Google</button><button type="button" data-social="Apple"> Apple</button></div>
+<div class="authswitch">New to NEXUS? <button type="button" id="showSignup">Create account</button></div></div>
+<p style="font-size:10px;color:#7181a3;margin:18px 0 0;text-align:center">Your account and tasks are securely connected to your NEXUS Supabase project.</p></section></div>
+<div class="shell">
+<header class="top"><div class="brand"><div class="logo">✦</div><div><h1>NEXUS</h1><small>AI SMART CALENDAR</small></div></div><div class="actions"><button class="btn" id="notifyBtn">♧ Enable reminders</button><button class="btn" id="googleBtn">↗ Google Calendar</button><button class="btn primary" onclick="document.getElementById('taskTitle').focus()">＋ New task</button><button class="btn" id="logoutBtn">Log out</button></div></header>
+<div class="layout"><main>
+<section class="panel"><div class="hero"><div><div class="eyebrow">YOUR TIME. YOUR CONTROL.</div><h2 id="monthTitle">December 2026</h2><div class="muted" id="todayLine">Make today count.</div></div><div class="monthnav"><button id="prev">‹</button><button id="todayBtn">Today</button><button id="next">›</button></div></div>
+<div class="week"><div>SUN</div><div>MON</div><div>TUE</div><div>WED</div><div>THU</div><div>FRI</div><div>SAT</div></div><div class="days" id="calendar"></div></section>
+<section class="panel" style="margin-top:20px"><div class="sectionhead"><h3 id="selectedHeading">Tasks</h3><span class="tag" id="taskCount">0 tasks</span></div><div id="taskList"></div></section>
+</main><aside class="side">
+<section class="panel"><div class="sectionhead"><h3>Daily overview</h3><span class="tag" id="overviewDate">Today</span></div><div class="statgrid"><div class="stat"><strong id="totalStat">0</strong><span>Total</span></div><div class="stat"><strong id="doneStat">0</strong><span>Done</span></div><div class="stat"><strong id="leftStat">0</strong><span>Left</span></div></div><div class="muted" style="font-size:11px">Daily completion</div><div class="progress"><span id="progressBar" style="width:0%"></span></div><div class="muted" id="progressText" style="font-size:11px;margin-top:7px">0% completed</div></section>
+<section class="panel"><div class="sectionhead"><h3>＋ Add a task</h3><span class="tag">PLAN</span></div><form id="taskForm"><div class="formgrid"><div class="field full"><label for="taskTitle">Task name</label><input id="taskTitle" placeholder="What needs to get done?" required maxlength="100"></div><div class="field"><label for="taskDate">Date</label><input id="taskDate" type="date" required></div><div class="field"><label for="taskTime">Time</label><input id="taskTime" type="time" value="09:00" required></div><div class="field"><label for="reminder">Remind me</label><select id="reminder"><option value="0">At task time</option><option value="5">5 minutes before</option><option value="10" selected>10 minutes before</option><option value="15">15 minutes before</option><option value="30">30 minutes before</option><option value="60">1 hour before</option><option value="1440">1 day before</option></select></div><div class="field"><label for="priority">Priority</label><select id="priority"><option>Medium</option><option>High</option><option>Low</option></select></div><div class="field full"><label for="notes">Notes (optional)</label><textarea id="notes" placeholder="Add details or context..."></textarea></div></div><button class="btn primary submit" type="submit">＋ Add task & reminder</button></form></section>
+<section class="panel ai wide"><div class="aihead"><div class="orb">✧</div><div><b>AI Daily Coach</b><div class="muted" style="font-size:10px">WORK PATTERN INSIGHTS</div></div></div><div class="insight" id="aiInsight">Add tasks and mark them complete. Your daily work analysis will appear here.</div><button class="btn" style="margin-top:12px;width:100%" id="analyzeBtn">✦ Analyze my day</button></section>
+</aside></div><div class="foot">NEXUS · FOCUS ON WHAT MATTERS</div></div><div class="toast" id="toast"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+// NEXUS Supabase configuration. The publishable key is safe for browser use
+// when Row Level Security is enabled. Never put a service-role/secret key here.
+const SUPABASE_URL = 'https://imlpikwhuwatezvvzett.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_Rjc2OATFU4H1rBnN-mo9uw_41IjFW1R';
+const LOGIN_FUNCTION_URL = `${SUPABASE_URL}/functions/v1/username-login`;
+const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+const $ = id => document.getElementById(id);
+let currentUser = null;
+let tasks = [];
+let selected = new Date(), view = new Date(); selected.setHours(0,0,0,0);
+const iso = d => { const x=new Date(d); return `${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,'0')}-${String(x.getDate()).padStart(2,'0')}`; };
+const today = () => iso(new Date());
+function toast(s){$('toast').textContent=s;$('toast').style.display='block';setTimeout(()=>$('toast').style.display='none',2800)}
+function showAuthError(id,message){$(id).textContent=message;}
+function setBusy(form,busy){const b=$(form).querySelector('button[type="submit"]');if(b){b.disabled=busy;b.textContent=busy?'Please wait…':(form==='loginForm'?'Log in to NEXUS':'Create account')}}
+$('showLogin').onclick=()=>{$('signupPanel').classList.add('hidden');$('loginPanel').classList.remove('hidden');showAuthError('loginError','')};
+$('showSignup').onclick=()=>{$('loginPanel').classList.add('hidden');$('signupPanel').classList.remove('hidden');showAuthError('signupError','')};
+document.querySelectorAll('[data-social]').forEach(b=>b.addEventListener('click',()=>toast(`${b.dataset.social} sign-in is not configured yet.`)));
+
+// Registration: Supabase Auth creates the user; the existing database trigger
+// creates public.profiles from full_name, age and username metadata.
+$('signupForm').addEventListener('submit', async e => {
+  e.preventDefault(); showAuthError('signupError',''); setBusy('signupForm',true);
+  const fullName=$('fullName').value.trim(), age=Number($('age').value), username=$('newUsername').value.trim().toLowerCase();
+  const email=$('email').value.trim().toLowerCase(), password=$('newPassword').value;
+  if(!fullName || !Number.isInteger(age) || age<13 || age>120 || !/^[a-z0-9_.-]{3,24}$/.test(username) || !email || password.length<8){
+    showAuthError('signupError','Check your details. Username: 3–24 letters/numbers/._-, age 13–120, password at least 8 characters.');setBusy('signupForm',false);return;
+  }
+  try{
+    const {data,error}=await supabaseClient.auth.signUp({email,password,options:{data:{full_name:fullName,age,username}}});
+    if(error) throw error;
+    if(data.session){await enterApp(data.session.user);toast('Welcome to NEXUS!');}
+    else {showAuthError('signupError','Account created. Check your email to confirm it, then log in with your username and password.');}
+  }catch(err){showAuthError('signupError',err.message||'Registration failed. Please try again.');}
+  finally{setBusy('signupForm',false)}
+});
+
+// Username login calls the deployed Edge Function. That function must return
+// { user, session } after validating the password; then setSession stores tokens.
+$('loginForm').addEventListener('submit', async e => {
+  e.preventDefault(); showAuthError('loginError',''); setBusy('loginForm',true);
+  const username=$('loginUsername').value.trim().toLowerCase(), password=$('loginPassword').value;
+  if(!/^[a-z0-9_.-]{3,24}$/.test(username) || !password){showAuthError('loginError','Enter a valid username and password.');setBusy('loginForm',false);return;}
+  try{
+    const response=await fetch(LOGIN_FUNCTION_URL,{method:'POST',headers:{'Content-Type':'application/json','apikey':SUPABASE_PUBLISHABLE_KEY},body:JSON.stringify({username,password})});
+    const result=await response.json().catch(()=>({}));
+    if(!response.ok) throw new Error(result.error||'Login failed. Check your username and password.');
+    if(!result.session?.access_token || !result.session?.refresh_token) throw new Error('Login service returned an incomplete session. Check the Edge Function deployment.');
+    const {data,error}=await supabaseClient.auth.setSession({access_token:result.session.access_token,refresh_token:result.session.refresh_token});
+    if(error) throw error;
+    await enterApp(data.user||result.user);
+    $('loginPassword').value=''; toast('Logged in successfully.');
+  }catch(err){showAuthError('loginError',err.message||'Unable to log in. Please try again.');}
+  finally{setBusy('loginForm',false)}
+});
+
+async function enterApp(user){
+  currentUser=user; $('authGate').classList.add('hidden');
+  $('logoutBtn').classList.remove('hidden');
+  await loadTasks(); render();
+}
+async function restoreSession(){
+  const {data,error}=await supabaseClient.auth.getSession();
+  if(error) console.error('Session restore failed:',error.message);
+  if(data.session){await enterApp(data.session.user);}else{$('authGate').classList.remove('hidden');}
+}
+supabaseClient.auth.onAuthStateChange((event,session)=>{
+  if(event==='SIGNED_OUT'){currentUser=null;tasks=[];$('authGate').classList.remove('hidden');render();}
+});
+$('logoutBtn').addEventListener('click',async()=>{const {error}=await supabaseClient.auth.signOut();if(error){toast('Logout failed: '+error.message);return;}toast('You are logged out.');});
+
+// Load only rows permitted by RLS for the signed-in user.
+async function loadTasks(){
+  if(!currentUser){tasks=[];return;}
+  const {data,error}=await supabaseClient.from('tasks').select('id,title,task_date,task_time,reminder_minutes,priority,notes,completed,created_at').order('task_date').order('task_time');
+  if(error){toast('Could not load tasks: '+error.message);tasks=[];return;}
+  tasks=(data||[]).map(r=>({id:r.id,title:r.title,date:r.task_date,time:r.task_time||'09:00',reminder:r.reminder_minutes??0,priority:r.priority||'Medium',notes:r.notes||'',done:!!r.completed,createdAt:r.created_at}));
+}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function renderCalendar(){let y=view.getFullYear(),m=view.getMonth();$('monthTitle').textContent=view.toLocaleDateString(undefined,{month:'long',year:'numeric'});$('todayLine').textContent=new Date().toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'});let first=new Date(y,m,1),start=new Date(y,m,1-first.getDay()),out='';for(let i=0;i<42;i++){let d=new Date(start);d.setDate(start.getDate()+i);let ds=iso(d),list=tasks.filter(t=>t.date===ds);out+=`<button class="day ${d.getMonth()!==m?'out':''} ${ds===today()?'today':''} ${ds===iso(selected)?'selected':''}" data-date="${ds}"><span class="num">${d.getDate()}${ds===today()?'<span class="today-mark">TODAY</span>':''}</span>${list.slice(0,2).map(t=>`<span class="event-label">• ${escapeHtml(t.title)}</span>`).join('')}${list.length>2?`<span class="event-label">+${list.length-2} more</span>`:''}</button>`;}$('calendar').innerHTML=out;document.querySelectorAll('.day').forEach(b=>b.onclick=()=>{selected=new Date(b.dataset.date+'T00:00:00');$('taskDate').value=b.dataset.date;render();});}
+function renderTasks(){let date=iso(selected),list=tasks.filter(t=>t.date===date).sort((a,b)=>a.time.localeCompare(b.time));$('selectedHeading').textContent='Tasks · '+selected.toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'});$('taskCount').textContent=list.length+' tasks';$('taskList').innerHTML=list.length?list.map(t=>`<div class="task ${t.done?'done':''}"><input type="checkbox" data-done="${t.id}" ${t.done?'checked':''}><div class="taskmain"><b>${escapeHtml(t.title)}</b><small>${t.time} · Reminder ${t.reminder==0?'at time':t.reminder+' min before'} · ${escapeHtml(t.priority)} priority</small>${t.notes?`<small>${escapeHtml(t.notes)}</small>`:''}</div><button class="delete" data-delete="${t.id}" aria-label="Delete task">✕</button></div>`).join(''):'<div class="empty">✧ Nothing planned for this day. Add a task to get started.</div>';
+ document.querySelectorAll('[data-done]').forEach(el=>el.onchange=async()=>{const t=tasks.find(x=>x.id===el.dataset.done);if(!t)return;const next=el.checked;const {error}=await supabaseClient.from('tasks').update({completed:next}).eq('id',t.id);if(error){toast('Could not update task: '+error.message);el.checked=!next;return;}t.done=next;t.completedAt=next?new Date().toISOString():null;render();});
+ document.querySelectorAll('[data-delete]').forEach(el=>el.onclick=async()=>{const id=el.dataset.delete;const {error}=await supabaseClient.from('tasks').delete().eq('id',id);if(error){toast('Could not delete task: '+error.message);return;}tasks=tasks.filter(t=>t.id!==id);render();});}
+function renderStats(){let list=tasks.filter(t=>t.date===iso(selected)),done=list.filter(t=>t.done).length,pct=list.length?Math.round(done/list.length*100):0;$('totalStat').textContent=list.length;$('doneStat').textContent=done;$('leftStat').textContent=list.length-done;$('progressBar').style.width=pct+'%';$('progressText').textContent=pct+'% completed';$('overviewDate').textContent=selected.toLocaleDateString(undefined,{month:'short',day:'numeric'});}
+function render(){renderCalendar();renderTasks();renderStats();}
+$('taskForm').onsubmit=async e=>{e.preventDefault();if(!currentUser){toast('Please log in first.');return;}const payload={user_id:currentUser.id,title:$('taskTitle').value.trim(),task_date:$('taskDate').value,task_time:$('taskTime').value,reminder_minutes:Number($('reminder').value),priority:$('priority').value,notes:$('notes').value.trim(),completed:false};if(!payload.title||!payload.task_date||!payload.task_time){toast('Complete the task name, date and time.');return;}const {data,error}=await supabaseClient.from('tasks').insert(payload).select('id,title,task_date,task_time,reminder_minutes,priority,notes,completed,created_at').single();if(error){toast('Could not save task: '+error.message);return;}const r=data;tasks.push({id:r.id,title:r.title,date:r.task_date,time:r.task_time,reminder:r.reminder_minutes,priority:r.priority,notes:r.notes||'',done:r.completed,createdAt:r.created_at});selected=new Date(payload.task_date+'T00:00:00');$('taskTitle').value='';$('notes').value='';render();toast('Task saved to your NEXUS account.');};
+$('prev').onclick=()=>{view.setMonth(view.getMonth()-1);renderCalendar();};$('next').onclick=()=>{view.setMonth(view.getMonth()+1);renderCalendar();};$('todayBtn').onclick=()=>{selected=new Date();selected.setHours(0,0,0,0);view=new Date(selected);$('taskDate').value=iso(selected);render();};
+$('analyzeBtn').onclick=()=>{let list=tasks.filter(t=>t.date===iso(selected)),done=list.filter(t=>t.done),open=list.filter(t=>!t.done),pct=list.length?Math.round(done.length/list.length*100):0;let msg;if(!list.length)msg='No tasks scheduled for this day yet. Start with one important task, then add smaller supporting steps.';else if(pct===100)msg=`Excellent work — you completed all ${list.length} planned tasks. Protect time for recovery and choose your top priority for tomorrow.`;else if(pct>=70)msg=`Strong progress: ${done.length} of ${list.length} tasks completed (${pct}%). Focus next on: ${open.slice(0,2).map(t=>t.title).join(' and ')||'wrapping up loose ends'}.`;else msg=`You completed ${done.length} of ${list.length} tasks (${pct}%). There are ${open.length} still open. Pick the highest-priority item: ${[...open].sort((a,b)=>({High:0,Medium:1,Low:2}[a.priority]-{High:0,Medium:1,Low:2}[b.priority]))[0]?.title||'your next task'}.`;$('aiInsight').textContent=msg;};
+$('notifyBtn').onclick=async()=>{if(!('Notification'in window)){toast('Notifications are not supported in this browser.');return;}let p=await Notification.requestPermission();toast(p==='granted'?'Browser reminders enabled while this page is open.':'Notification permission was not granted.');};
+$('googleBtn').onclick=()=>toast('Google Calendar sync needs provider authorization and a secure backend.');
+function checkReminders(){if(!currentUser||!('Notification'in window)||Notification.permission!=='granted')return;let now=new Date();tasks.forEach(t=>{if(t.done||t.notified)return;let at=new Date(t.date+'T'+t.time);at.setMinutes(at.getMinutes()-t.reminder);if(now>=at&&now-at<60000){new Notification('NEXUS reminder',{body:t.title+' · scheduled '+t.time});t.notified=true;}});}
+$('taskDate').value=today();render();restoreSession().catch(err=>{console.error(err);toast('Could not restore session. Please log in again.');});setInterval(checkReminders,15000);
+</script></body></html>
